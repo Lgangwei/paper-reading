@@ -65,7 +65,9 @@ async function route(){
    try{
     const w=frame.contentWindow,d=w.document;
     const y=positions.get(frame.dataset.edition);
+    const anchor={'#/robot/decisions':'who-decides','#/robot/calls':'seven-calls','#/robot/sources':'raSources'}[location.hash];
     if(y>0)w.scrollTo(0,y);
+    else if (!atlas && anchor) d.getElementById(anchor)?.scrollIntoView({behavior:'instant',block:'start'});
     for(const name of ['keydown','pointerdown','wheel','touchstart']) d.addEventListener(name,resetClock,{passive:true});
    }catch{}
   };
@@ -90,7 +92,7 @@ $('gate').onsubmit=async e=>{
   const answer=await r.json();const bytes=Uint8Array.from(atob(answer.unlock),c=>c.charCodeAt(0));
   const secret=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);bytes.fill(0);
   $('open').textContent='正在打开论文…';
-  const data=await unpack({file:'r1.bin',name:'paper'},secret,AbortSignal.timeout(20000));
+  const data=await unpack({file:'r1.bin?rev=3',name:'paper'},secret,AbortSignal.timeout(20000));
   article=JSON.parse(new TextDecoder().decode(data));key=secret;authenticated=true;$('pin').value='';route();
  }catch(e){
   error('连接失败，请稍后重试。');
