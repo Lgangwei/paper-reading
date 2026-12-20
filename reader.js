@@ -1,7 +1,7 @@
 (()=>{
 'use strict'
 const $=id=>document.getElementById(id),gh='https://lgangwei.github.io/paper-reading/',host='https://dof-paper-reading.steven12123.chatgpt.site',onGH=location.hostname==='lgangwei.github.io';
-const files=(onGH||location.hostname==='localhost'||location.hostname==='127.0.0.1')?'./editions/':gh+'editions/';
+const files=onGH?'./editions/':gh+'editions/';
 const endpoint=(onGH?host:'')+'/api/unlock';
 let key=null,article=null,version=0,urls=[],aborter=null,frame=null,authenticated=false,timer=0,pending=false;
 const utf=new TextEncoder();
@@ -56,8 +56,9 @@ async function route(){
   if(v!==version)return;
   let page=result[0];
   if(atlas){page=new TextDecoder().decode(page);asset.files.forEach((f,i)=>{page=page.replaceAll(f.original,urlFor(result[i+1],'image/webp'))})}
-  const href=urlFor(page,'text/html;charset=utf-8');
-  frame=document.createElement('iframe');frame.title=it.title+(atlas?' 原图批注':' 论文精读');frame.dataset.edition=it.id+(atlas?'atlas':'');frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','fullscreen; clipboard-write');frame.referrerPolicy='no-referrer';
+  const body=typeof page==='string'?page:new TextDecoder().decode(page);
+  $('pct').textContent='正在显示页面…';
+  frame=document.createElement('iframe');frame.title=it.title+(atlas?' 原图批注':' 论文精读');frame.dataset.edition=it.id+(atlas?'atlas':'');frame.setAttribute('allow','fullscreen; clipboard-write');frame.referrerPolicy='no-referrer';
   frame.onload=()=>{
    if(v!==version||!frame)return;
    $('loading').hidden=true;
@@ -68,7 +69,13 @@ async function route(){
     for(const name of ['keydown','pointerdown','wheel','touchstart']) d.addEventListener(name,resetClock,{passive:true});
    }catch{}
   };
-  frame.src=href;$('stage').append(frame)
+  frame.srcdoc=body.replace(/<head(\s[^>]*)?>/i,tag=>tag+'<base href="about:srcdoc">');
+  $('stage').append(frame);
+  setTimeout(()=>{
+    if(v!==version||!frame||$('loading').hidden)return;
+    if(frame.contentDocument?.querySelector('h1')){$('loading').hidden=true;return}
+    $('pct').textContent='页面未显示，请重新载入。';$('retry').hidden=false;$('meter').hidden=true
+  },12000);
  }catch(e){if(v===version){$('pct').textContent='资料加载中断，请检查网络后重试。';$('retry').hidden=false;$('meter').hidden=true}}
 }
 $('gate').onsubmit=async e=>{
