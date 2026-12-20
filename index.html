@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DoF · Paper Reading</title><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="icon" href="./favicon.svg"><style>*{box-sizing:border-box}html{color-scheme:light}body,h1,p{margin:0}body{color:#112f40;background:#fafcfd;font:16px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}input,button{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0}a{text-decoration:none;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #377c91;outline-offset:2px}button:disabled{cursor:wait;opacity:.72}button:hover,.plain:hover{color:#0b7781}svg{display:block}.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.symbols{position:absolute;width:0;height:0}[hidden]{display:none!important}
+#top,.brand,#privacy,.plain,.field,.linehead,.listhead,.find,#readbar,#categories{display:flex;align-items:center}
+#top{width:90%;max-width:1420px;height:85px;margin:auto;border-bottom:1px solid #d6e0e4;justify-content:space-between}.brand{gap:10px;font-size:18px}.brand svg{width:35px;height:35px}.brand b{font-weight:730;font-size:23px;letter-spacing:-1px}.brand i{margin:0 6px;height:18px;width:1px;background:#bccdd4}.brand span{font-family:Georgia,serif}.plain,#privacy{gap:7px;font-size:14px;font-weight:500}.plain{min-height:38px;justify-content:center}#privacy{font-size:14px;color:#456472}#privacy svg{width:17px}#entry{display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;width:86%;max-width:1320px;min-height:calc(100svh - 85px);margin:auto;padding:42px 0 54px}.intro{width:88%;max-width:415px;margin:auto}.linehead{gap:12px;letter-spacing:.095em;font-weight:620;color:#365668;font-size:15px}.linehead span{width:29px;height:3px;background:#eb6d35}.intro h1{font-size:clamp(74px,7.7vw,126px);font-family:'Iowan Old Style',Georgia,'Times New Roman',serif;font-weight:500;line-height:.91;letter-spacing:-.061em;margin:26px 0 45px}.intro h1 span{color:#ed723a}#gate{max-width:360px}#gate label{display:block;font-weight:600;font-size:15px;margin-bottom:9px}.field,.find{background:white;box-shadow:0px 2px 4px #102a4004;border:1px solid #b7c9d2;justify-content:space-between;overflow:hidden;border-radius:9px;height:53px}.field:focus-within,.find:focus-within{border-color:#366d80;box-shadow:0 0 0 3px #84b7cb38}input{background:none;border:0;outline:none;min-width:0;flex:1;padding:0 16px;height:100%}input::placeholder{color:#728994;letter-spacing:0}#pin{letter-spacing:3px}#see{padding:15px;color:#65808e}#see[aria-pressed=true]{color:#c94416}.cta{height:53px;margin-top:14px;width:100%;background:#133647;color:white;font-size:16px;font-weight:600;letter-spacing:.05em;border-radius:9px;transition:background .2s}.cta:hover{background:#245670;color:white}#msg{line-height:1.6;font-size:14px;padding-top:10px;min-height:34px;color:#a63515}#msg a{text-decoration:underline}
+.plate{background:#eaf3f6;border:1px solid #d2e1e7;border-radius:15px;overflow:hidden;justify-self:end;width:96%;max-width: min(700px,76vh)}#art{width:100%}#jawA,#jawB,#cube{animation:lift 6s ease-in-out infinite;--x:0px}#jawA{--x:6px}#jawB{--x:-6px}@keyframes lift{0%,15%,90%,100%{transform:translateY(0)}27%,70%{transform:translateX(var(--x))}38%,56%{transform:translate(var(--x),-13px)}}@media(prefers-reduced-motion:reduce){#jawA,#jawB,#cube{animation:none}}
+#reading{height:100vh;height:100dvh;position:fixed;inset:0;display:flex;flex-direction:column;background:#f9fbfc;z-index:4}#readbar{width:100%;min-height:51px;gap:22px;padding:6px 3%;border-bottom:1px solid #c3d4dd;background:#fff}#current{border-left:1px solid #cedde4;padding-left:18px;font-size:18px;margin-right:auto;line-height:1.25}#alternates{display:flex;gap:4px}#alternates button{font-size:14px;padding:6px 12px}#stage{flex:1;min-height:0;position:relative}iframe{border:0;inset:0;display:block;width:100%;height:100%;background:white}#loading{max-width:80%;width:320px;text-align:center;position:absolute;top:47%;left:50%;transform:translate(-50%,-50%)}#work{font:600 23px/1.3 Georgia,serif}#pct{color:#486675;font-size:15px;margin:12px 0 5px}#meter{accent-color:#1a6470;width:100%;height:7px}#retry{margin:12px auto}
+
+#current{border:0;padding:0}#retry{border:1px solid #bfd0d8;padding:7px 15px;border-radius:7px}
+#alternates{display:flex;gap:5px}#alternates button{border-radius:6px;font-size:15px;padding:5px 15px}#alternates button:hover{background:#e8eef1}#alternates button[aria-pressed=true]{background:#143648;color:white}
+.intro h1{margin:22px 0 23px}.papername{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 32px;font-size:16px}.papername span{border-left:1px solid #c2d2db;padding-left:12px;line-height:1.1;color:#456472}
+@media(max-width:980px){#entry{width:92%;grid-template-columns:.94fr 1.06fr}.intro h1{font-size:79px}.intro{width:90%}.plate{width:98%}}
+@media(max-width:700px){#top{height:64px}.brand{gap:7px;font-size:16px}.brand b{font-size:21px}.brand svg{width:29px}.brand i{margin:0 3px}#privacy{font-size:14px}#entry{display:flex;flex-direction:column;justify-content:center;padding:30px 0;width:87%;min-height:0}.intro{max-width:460px;width:100%;margin:0 auto}.intro h1{font-size:clamp(44px,11.3vw,72px);white-space:nowrap;margin:15px 0 18px}.intro h1 br{display:none}.linehead{font-size:14px}.papername{font-size:15px;margin-bottom:22px;gap:8px}.papername span{padding-left:8px}#gate{max-width:100%}.plate{width:100%;max-width:460px;display:flex;justify-content:center;height:clamp(235px,38svh,345px)}#art{height:100%;width:auto;max-width:100%}#readbar{gap:10px;flex-wrap:wrap;min-height:48px;padding:4px 12px}#current{font-size:16px}#alternates{order:10;flex-basis:100%;margin:-7px 0 3px}#alternates button{padding:5px 10px;flex:1}}
+</style></head><body><div id="app">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="9" fill="#142f40"/><path d="M8 9h9a9 9 0 010 18h-3V14h3v10a6 6 0 000-12H8z" fill="white"/><circle fill="#fe7742" cx="9" cy="25" r="3.3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.8"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="shelf" viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M13 6l6 14M2 20h20"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="read" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14q6-2 10 0 4-2 10 0V5q-6-2-10 1v13"/></symbol>
+</defs></svg>
+<header id="top"><div class="brand"><svg><use href="#mark"/></svg><b>DoF</b><i></i><span>Paper Reading</span></div><span id="privacy"><svg class="ic"><use href="#lock"/></svg>密码访问</span>
+</header>
+<main id="entry">
+<section class="intro">
+<div class="linehead"><span></span>具身智能论文精读</div>
+<h1>Paper <br/>Reading<span>.</span></h1>
+<div class="papername"><b>RoboAgentLab</b><span>从指令到机械臂控制</span></div>
+<form id="gate">
+<label for="pin">访问密码</label>
+<div class="field"><input id="pin" type="password" required autocomplete="off" inputmode="numeric" placeholder="输入密码" maxlength="64" autocapitalize="off" spellcheck="false"/><button type="button" id="see" aria-label="显示密码" aria-pressed="false"><svg class="ic"><use href="#eye"/></svg></button></div>
+<button id="open" class="cta" type="submit" disabled>解锁阅读</button>
+<div id="msg" role="status" aria-live="polite"></div>
+<noscript>请开启浏览器的 JavaScript 后再访问。</noscript>
+</form></section>
+<section class="plate" aria-label="图解，机械臂抓取立方体">
+<svg id="art" role="img" aria-label="机械臂与方块的抓取位置示意" viewBox="0 0 630 570" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" stroke="#aecad0" stroke-width="1" opacity=".5"/></pattern>
+ <linearGradient id="surface" x2=".88" y2="1"><stop stop-color="#fdfefe"/><stop offset=".54" stop-color="#f1f6f7"/><stop offset="1" stop-color="#c9dce1"/></linearGradient>
+ <linearGradient id="rim"><stop stop-color="#83a8b5"/><stop offset=".33" stop-color="#d7e9ef"/><stop offset=".78" stop-color="#ecf7f9"/><stop offset="1" stop-color="#9cbac5"/></linearGradient>
+ <linearGradient id="arm" x2="0" y2="1"><stop stop-color="#fdfefe"/><stop offset=".65" stop-color="#eaf3f5"/><stop offset=".66" stop-color="#ccdee4"/><stop offset="1" stop-color="#abc6d0"/></linearGradient>
+ <g id="axis"><path d="M-6 0H6M0-6V6" stroke="#688b98" stroke-width="1.4"/></g>
+ <g id="pivot" stroke="#193e51" stroke-width="2.2"><circle r="45" fill="url(#surface)"/><circle r="35" fill="#24495b"/><circle r="28" fill="url(#rim)"/><circle r="20" fill="#e8f3f4"/><circle r="10" fill="#34566c"/><path d="M-16-27l-4-7M16 27l4 7M-27 16l-7 4M27-16l7-4" stroke="#e0eef0"/><circle r="3" fill="#f4faff"/></g>
+</defs>
+<rect width="630" height="570" fill="url(#grid)"/>
+<use href="#axis" x="29" y="29"/><use href="#axis" x="609" y="29"/><use href="#axis" x="29" y="551"/><use href="#axis" x="609" y="551"/>
+<g stroke="#6794a4" stroke-width="1.1" stroke-dasharray="5 6"><path d="M201 52V508M495 70V484M62 449h516M68 114h496M50 264h421"/><path d="M74 331A235 235 0 01473 180"/><ellipse cx="469" cy="434" rx="127" ry="48"/><path d="M47 451l208-92 334 81-218 87zM201 395l307 86M123 420l304 85M342 381l-218 88M458 409l-206 91"/></g>
+<g transform="translate(201,400)"><path d="M-110 42l111-38 117 37-110 43Z" fill="#9dbcc7" opacity=".48"/><path d="M-75 38l73-26 83 22-79 27Z" fill="#d48455" opacity=".3"/></g>
+<g stroke="#193e51" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+<g><path d="M365 421v20q1 24 93 29 95 0 105-29v-20Z" fill="#234658"/><ellipse cx="464" cy="421" rx="99" ry="29" fill="url(#surface)"/><path d="M388 414l15-58h122l14 58c-13 28-136 26-151 0Z" fill="url(#rim)"/><ellipse cx="464" cy="356" rx="61" ry="19" fill="#365a69"/><path d="M414 354v-32l99-6v40c-7 15-87 17-99-2Z" fill="url(#rim)"/><path d="M393 401c28 26 122 24 141 1" stroke="#648595" stroke-width="1.2"/><circle cx="414" cy="421" r="3" fill="#304c59"/><circle cx="522" cy="420" r="3" fill="#304c59"/></g>
+<path d="M483 311q45-20 46-73t-35-92Q464 64 355 125" stroke-width="11" stroke="#294754"/><path d="M483 311q45-20 46-73t-35-92Q464 64 355 125" stroke-width="2" stroke="#87a8b3"/>
+<g transform="translate(454 307) rotate(-112)"><path d="M0-50L172-42Q207-40 213 0T170 42L-2 50Z" fill="url(#arm)"/><path d="M36-47L37 48M48-46l2 93M133-43l1 85" stroke-width="1.5"/><rect x="62" y="-21" width="57" height="25" rx="10" fill="#a4c1cc"/><path d="M73-11h33M73-5h17" stroke-width="1.5"/></g>
+<use href="#pivot" transform="translate(456 309) scale(1.25)"/><path d="M194 207Q176 100 306 96l86 11" stroke="#294754" stroke-width="9"/>
+<g transform="translate(385 133) rotate(156)"><path d="M-5-40L177-33Q205-29 210 0T178 34L0 43Z" fill="url(#arm)"/><path d="M41-38v79M51-37v77M146-34v69" stroke-width="1.5"/><path d="M79 21v-26h45v24" stroke="#658698"/><path d="M85 2h33M85 8h33M85 14h33" stroke-width="1.5"/></g>
+<use href="#pivot" transform="translate(386 134) scale(1.1)"/>
+<path d="M181 223L185 278H245L248 209Z" fill="url(#rim)"/><path d="M184 263h62v13q-19 11-61 2Z" fill="#26485c"/><use href="#pivot" transform="translate(212 211) scale(.86)"/>
+<path d="M188 278h52l-7 13-56 3Z" fill="url(#surface)"/><path d="M163 289h85v28h-85z" fill="url(#arm)"/><path d="M248 289l13-6v26l-13 8z" fill="#82a1b2"/><path d="M163 289l14-6h84l-13 6Z" fill="#f5fcff"/><path d="M172 306h67" stroke-width="5"/>
+<g id="jawA"><path d="M186 315h-17l-28 35v45l10 3 11-7v-33l24-25Z" fill="url(#surface)"/><path d="M151 350v48l11-7v-33l24-25v-18Z" fill="#8eacba"/><path d="M151 368l11-5v28l-11 7Z" fill="#183b4c"/><circle cx="175" cy="326" r="4" fill="#456979"/></g>
+<g id="jawB"><path d="M224 315h18l29 35v45l-11 4-10-6v-36l-26-23Z" fill="url(#surface)"/><path d="M260 350v49l11-4v-45l-29-35h-14Z" fill="#9bb8c7"/><path d="M250 369l10 4v26l-10-6Z" fill="#183b4c"/><circle cx="236" cy="326" r="4" fill="#456979"/></g>
+<g stroke="#b84a1f" id="cube"><path d="M166 388l37-15 42 14-37 16Z" fill="#ffae77"/><path d="M166 388l42 15v47l-42-15Z" fill="#ff7a3e"/><path d="M208 403l37-16v47l-37 16Z" fill="#dc5822"/><path d="M168 389l40 14 35-15M208 404v44" stroke="#ffce94" stroke-width="1.6"/></g>
+</g>
+<g fill="#375e70" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1"><path d="M183 216h-67L93 239H51M439 312l69-67h74M216 421l59 56h61" fill="none" stroke="#31596c" stroke-width="1.2"/><circle cx="183" cy="216" r="3"/><circle cx="439" cy="312" r="3"/><circle cx="216" cy="421" r="3"/><text x="52" y="256">EEF</text><text x="510" y="235">JOINT</text><text x="281" y="495">OBJECT</text></g>
+</svg></section></main>
+<main id="reading" hidden>
+<div id="readbar"><strong id="current"></strong>
+<div id="alternates"><button id="aMain">动画精读</button><button id="aAtlas">原图批注</button></div>
+<a id="pdf" class="plain" target="_blank" rel="noreferrer noopener"><svg class="ic"><use href="#read"/></svg>原文</a>
+<button id="lockagain" class="plain" title="重新上锁" aria-label="重新上锁"><svg class="ic"><use href="#lock"/></svg><span>上锁</span></button></div>
+<div id="stage"><div id="loading" role="status"><strong id="work"></strong><p id="pct"></p><progress id="meter" max="100"></progress><button class="plain" id="retry" hidden>重试</button></div></div>
+</main></div>
+<script src="./reader.js" defer></script></body></html>
