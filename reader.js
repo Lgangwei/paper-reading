@@ -66,8 +66,8 @@ async function route(){
     const w=frame.contentWindow,d=w.document;
     const y=positions.get(frame.dataset.edition);
     const anchor={'#/robot/decisions':'who-decides','#/robot/calls':'seven-calls','#/robot/sources':'raSources'}[location.hash];
-    if(y>0)w.scrollTo(0,y);
-    else if (!atlas && anchor) d.getElementById(anchor)?.scrollIntoView({behavior:'instant',block:'start'});
+    if (!atlas && anchor) d.getElementById(anchor)?.scrollIntoView({behavior:'instant',block:'start'});
+    else if(y>0)w.scrollTo(0,y);
     for(const name of ['keydown','pointerdown','wheel','touchstart']) d.addEventListener(name,resetClock,{passive:true});
    }catch{}
   };
