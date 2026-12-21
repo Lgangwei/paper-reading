@@ -9,6 +9,10 @@
 .intro h1{margin:22px 0 23px}.papername{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 32px;font-size:16px}.papername span{border-left:1px solid #c2d2db;padding-left:12px;line-height:1.1;color:#456472}
 @media(max-width:980px){#entry{width:92%;grid-template-columns:.94fr 1.06fr}.intro h1{font-size:79px}.intro{width:90%}.plate{width:98%}}
 @media(max-width:700px){#top{height:64px}.brand{gap:7px;font-size:16px}.brand b{font-size:21px}.brand svg{width:29px}.brand i{margin:0 3px}#privacy{font-size:14px}#entry{display:flex;flex-direction:column;justify-content:center;padding:30px 0;width:87%;min-height:0}.intro{max-width:460px;width:100%;margin:0 auto}.intro h1{font-size:clamp(44px,11.3vw,72px);white-space:nowrap;margin:15px 0 18px}.intro h1 br{display:none}.linehead{font-size:14px}.papername{font-size:15px;margin-bottom:22px;gap:8px}.papername span{padding-left:8px}#gate{max-width:100%}.plate{width:100%;max-width:460px;display:flex;justify-content:center;height:clamp(235px,38svh,345px)}#art{height:100%;width:auto;max-width:100%}#readbar{gap:10px;flex-wrap:wrap;min-height:48px;padding:4px 12px}#current{font-size:16px}#alternates{order:10;flex-basis:100%;margin:-7px 0 3px}#alternates button{padding:5px 10px;flex:1}}
+#imageRetry{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);border:1px solid #a6b9be;color:#183d4f;border-radius:12px;background:#fff;box-shadow:0 6px 32px #233d4c23;z-index:3;padding:10px 17px;white-space:nowrap;font-size:14px}
+#alternates button{white-space:nowrap}#alternates button:focus-visible{outline:2px solid #cf6427;outline-offset:2px}
+@media(max-width:700px){#alternates{margin-top:0}#alternates button{font-size:14px;padding:6px 2px}#readbar{gap:4px 14px;padding-top:6px}#current{font-size:15px}.papername{font-size:14px}.papername span{line-height:1.5}}
+
 </style></head><body><div id="app">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="mark" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="9" fill="#142f40"/><path d="M8 9h9a9 9 0 010 18h-3V14h3v10a6 6 0 000-12H8z" fill="white"/><circle fill="#fe7742" cx="9" cy="25" r="3.3"/></symbol>
@@ -24,7 +28,7 @@
 <section class="intro">
 <div class="linehead"><span></span>具身智能论文精读</div>
 <h1>Paper <br/>Reading<span>.</span></h1>
-<div class="papername"><b>RoboAgentLab</b><span>从指令到机械臂控制</span></div>
+<div class="papername"><b>RoboAgentLab</b><span>78 页原文 · 逐词翻译 · 工具调用回放</span></div>
 <form id="gate">
 <label for="pin">访问密码</label>
 <div class="field"><input id="pin" type="password" required autocomplete="off" inputmode="numeric" placeholder="输入密码" maxlength="64" autocapitalize="off" spellcheck="false"/><button type="button" id="see" aria-label="显示密码" aria-pressed="false"><svg class="ic"><use href="#eye"/></svg></button></div>
@@ -63,9 +67,9 @@
 </svg></section></main>
 <main id="reading" hidden>
 <div id="readbar"><strong id="current"></strong>
-<div id="alternates"><button id="aMain">动画精读</button><button id="aAtlas">原图批注</button></div>
+<div id="alternates"><button id="aStudy">原文精读</button><button id="aMain">动画精读</button><button id="aAtlas">原图批注</button></div>
 <a id="pdf" class="plain" target="_blank" rel="noreferrer noopener"><svg class="ic"><use href="#read"/></svg>原文</a>
 <button id="lockagain" class="plain" title="重新上锁" aria-label="重新上锁"><svg class="ic"><use href="#lock"/></svg><span>上锁</span></button></div>
-<div id="stage"><div id="loading" role="status"><strong id="work"></strong><p id="pct"></p><progress id="meter" max="100"></progress><button class="plain" id="retry" hidden>重试</button></div></div>
+<div id="stage"><button type="button" id="imageRetry" hidden>有图片未载入，点击重试</button><div id="loading" role="status"><strong id="work"></strong><p id="pct"></p><progress id="meter" max="100"></progress><button class="plain" id="retry" hidden>重试</button></div></div>
 </main></div>
-<script src="./reader.js?rev=4" defer></script></body></html>
+<script src="./reader.js?rev=5" defer></script></body></html>
